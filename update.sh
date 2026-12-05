@@ -60,6 +60,11 @@ update_formula() {
   # Bump version/URL strings (skip sha256 lines so the old hash isn't mangled).
   sed -i '' "/sha256/!s/$current/$latest_version/g" "$rb"
 
+  # Each artifact has a `url` (the less.software/dl/ redirect, which counts the
+  # download) followed by a `mirror` (the same file straight from GitHub). The
+  # mirror line comes last, so it is the one that gets hashed: that keeps our
+  # own hashing out of the download counts and independent of the redirect.
+  #
   # Hash EACH url into the sha256 line that immediately follows it. A formula may
   # have several (a main url + one per `resource` block); each is hashed against
   # exactly the artifact it points at. Single-url formulae have one pair.
@@ -67,7 +72,7 @@ update_formula() {
   local pending_url=""
   local line url sha curl_rc
   while IFS= read -r line; do
-    if printf '%s\n' "$line" | grep -Eq '^[[:space:]]*url '; then
+    if printf '%s\n' "$line" | grep -Eq '^[[:space:]]*(url|mirror) '; then
       pending_url=$(printf '%s\n' "$line" | sed 's/.*"\(.*\)".*/\1/')
       printf '%s\n' "$line" >> "$tmp"
     elif printf '%s\n' "$line" | grep -Eq '^[[:space:]]*sha256 ' && [ -n "$pending_url" ]; then
@@ -101,7 +106,7 @@ verify_formula() {
   local pending_url="" line want got n=0 bad=0
 
   while IFS= read -r line; do
-    if printf '%s\n' "$line" | grep -Eq '^[[:space:]]*url '; then
+    if printf '%s\n' "$line" | grep -Eq '^[[:space:]]*(url|mirror) '; then
       pending_url=$(printf '%s\n' "$line" | sed 's/.*"\(.*\)".*/\1/')
     elif printf '%s\n' "$line" | grep -Eq '^[[:space:]]*sha256 ' && [ -n "$pending_url" ]; then
       want=$(printf '%s\n' "$line" | sed 's/.*sha256 "\([a-f0-9]*\)".*/\1/')

@@ -1,7 +1,8 @@
 class EngLeaderTools < Formula
   desc "Bash scripts for engineering leadership metrics — DORA, PR health, review load, and more"
   homepage "https://github.com/georgemandis/eng-leader-tools"
-  url "https://github.com/georgemandis/eng-leader-tools/archive/refs/tags/v0.3.4.tar.gz"
+  url "https://less.software/dl/eng-leader-tools/v0.3.4/source.tar.gz"
+  mirror "https://github.com/georgemandis/eng-leader-tools/archive/refs/tags/v0.3.4.tar.gz"
   sha256 "5f7b8e712e22222bb8af4b79983431b31af132e61b15acc40bb14d23714aff8f"
   version "0.3.4"
   license "MIT"
@@ -15,14 +16,16 @@ class EngLeaderTools < Formula
   on_macos do
     on_arm do
       resource "eng-mcp" do
-        url "https://github.com/georgemandis/eng-leader-tools/releases/download/v0.3.4/eng-mcp-v0.3.4-macos-aarch64.tar.gz"
+        url "https://less.software/dl/eng-leader-tools/v0.3.4/eng-mcp-v0.3.4-macos-aarch64.tar.gz"
+        mirror "https://github.com/georgemandis/eng-leader-tools/releases/download/v0.3.4/eng-mcp-v0.3.4-macos-aarch64.tar.gz"
         sha256 "e40d5de4b803ad21619ae03fde065ee1b8c0eac08801d838bf9d4ef732449b6b"
       end
     end
   end
   on_linux do
     resource "eng-mcp" do
-      url "https://github.com/georgemandis/eng-leader-tools/releases/download/v0.3.4/eng-mcp-v0.3.4-linux-x86_64.tar.gz"
+      url "https://less.software/dl/eng-leader-tools/v0.3.4/eng-mcp-v0.3.4-linux-x86_64.tar.gz"
+      mirror "https://github.com/georgemandis/eng-leader-tools/releases/download/v0.3.4/eng-mcp-v0.3.4-linux-x86_64.tar.gz"
       sha256 "c036b11ad60229a6b27fcf54121a2b88bbdc52cc968204aea9a6c7edee7c17a6"
     end
   end
