@@ -6,10 +6,12 @@ class Nearme < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/georgemandis/nearme/releases/download/v0.3.0/nearme-v0.3.0-macos-aarch64.tar.gz"
+      url "https://less.software/dl/nearme/v0.3.0/nearme-v0.3.0-macos-aarch64.tar.gz"
+      mirror "https://github.com/georgemandis/nearme/releases/download/v0.3.0/nearme-v0.3.0-macos-aarch64.tar.gz"
       sha256 "e1060ae1113d5601fa96aaf9b24c03991a7b1af2cb60f785b81b0823bd5d8dd9"
     else
-      url "https://github.com/georgemandis/nearme/releases/download/v0.3.0/nearme-v0.3.0-macos-x86_64.tar.gz"
+      url "https://less.software/dl/nearme/v0.3.0/nearme-v0.3.0-macos-x86_64.tar.gz"
+      mirror "https://github.com/georgemandis/nearme/releases/download/v0.3.0/nearme-v0.3.0-macos-x86_64.tar.gz"
       sha256 "8b4426f24ddde7173995395dad21f8220bba304ea50f0fd81c8bb16506c4e0bd"
     end
   end

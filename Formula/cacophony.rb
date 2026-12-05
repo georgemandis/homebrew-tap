@@ -5,10 +5,12 @@ class Cacophony < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/georgemandis/cacophony/releases/download/v0.1.1/cacophony-v0.1.1-macos-aarch64.tar.gz"
+      url "https://less.software/dl/cacophony/v0.1.1/cacophony-v0.1.1-macos-aarch64.tar.gz"
+      mirror "https://github.com/georgemandis/cacophony/releases/download/v0.1.1/cacophony-v0.1.1-macos-aarch64.tar.gz"
       sha256 "eb25d85d540ebe43830a728f35120fb2097c213fdeebc4b28faab6f323133c79"
     else
-      url "https://github.com/georgemandis/cacophony/releases/download/v0.1.1/cacophony-v0.1.1-macos-x86_64.tar.gz"
+      url "https://less.software/dl/cacophony/v0.1.1/cacophony-v0.1.1-macos-x86_64.tar.gz"
+      mirror "https://github.com/georgemandis/cacophony/releases/download/v0.1.1/cacophony-v0.1.1-macos-x86_64.tar.gz"
       sha256 "f8ae71835987bd83258daed009c183c2f1e02cfb9a3654c802d21a352703bcfe"
     end
   end
