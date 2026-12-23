@@ -1,26 +1,26 @@
 class Whereami < Formula
   desc "Get your current location from the command-line using native OS APIs"
   homepage "https://github.com/georgemandis/whereami"
-  version "0.4.0"
+  version "0.5.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/georgemandis/whereami/releases/download/v0.4.0/whereami-v0.4.0-macos-aarch64.tar.gz"
-      sha256 "f7e05a18ee82f021692575024da9690cbbd525e9f64ae06f171b87faed5343b7"
+      url "https://github.com/georgemandis/whereami/releases/download/v0.5.0/whereami-v0.5.0-macos-aarch64.tar.gz"
+      sha256 "442a7477e9b7441d1abc35e51853a7ae09418dc88ab3ad2769a5a42eed4becc5"
     else
-      url "https://github.com/georgemandis/whereami/releases/download/v0.4.0/whereami-v0.4.0-macos-x86_64.tar.gz"
-      sha256 "3f5255ff8421798f34a7bbe9b3c487e74161d372867463a113bad4751e1dcbf1"
+      url "https://github.com/georgemandis/whereami/releases/download/v0.5.0/whereami-v0.5.0-macos-x86_64.tar.gz"
+      sha256 "210fbd09ada0a0a3fad56d80d944c963e4e425301e7c30a822f042f47d134830"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/georgemandis/whereami/releases/download/v0.4.0/whereami-v0.4.0-linux-aarch64.tar.gz"
-      sha256 "9c237cd510a0ab4852694ab706703f7f9864a2a537aa8c50858c45bba437b84c"
+      url "https://github.com/georgemandis/whereami/releases/download/v0.5.0/whereami-v0.5.0-linux-aarch64.tar.gz"
+      sha256 "fb5143c35e08c39a794eb3322268dfcadd7026e8d3d9b0f2245781506a29dce2"
     else
-      url "https://github.com/georgemandis/whereami/releases/download/v0.4.0/whereami-v0.4.0-linux-x86_64.tar.gz"
-      sha256 "9d4f3f0e92c3ae049f45d28a91a7b4b8b27f4ff4a81559cb3bb247a568c04563"
+      url "https://github.com/georgemandis/whereami/releases/download/v0.5.0/whereami-v0.5.0-linux-x86_64.tar.gz"
+      sha256 "accd9508e5e650b4c93f5d036ec1cdd669bd51cb03e45f028027493192221bc6"
     end
   end
 
